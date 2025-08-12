@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTech Solutions</title>
+
+    <!-- The CSS is contained here to make this a single, self-contained file. -->
+    <style>
+        /*
+            CSS Variables for a theme-switcher.
+            We define the colors here, and our JavaScript will add a class to the body
+            that changes these variables to switch the theme.
+        */
+        :root {
+            --bg-color: #0e141b;
+            --main-bg-color: #1c2530;
+            --text-color: #d4dae0;
+            --accent-color-1: #64ffda;
+            --accent-color-2: #bb86fc;
+            --link-hover-color: #bb86fc;
+            --border-color: #2c3a47;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --form-bg-color: #1c2530;
+        }
+
+        .light-mode {
+            --bg-color: #f0f4f8;
+            --main-bg-color: #ffffff;
+            --text-color: #333;
+            --accent-color-1: #1a73e8;
+            --accent-color-2: #e91e63;
+            --link-hover-color: #e91e63;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --form-bg-color: #f7f7f7;
+        }
+
+        /* Universal selector to reset default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header and Navigation Styling */
+        header {
+            background: var(--main-bg-color);
+            color: var(--text-color);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: var(--accent-color-1);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: medium;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--link-hover-color);
+        }
+
+        #theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            color: var(--accent-color-1);
+        }
+
+        /* Page Section Styling */
+        .page-section {
+            padding: 60px 30px;
+            max-width: 1200px;
+            margin: auto;
+            scroll-margin-top: 80px; /* Offset for sticky header */
+        }
+
+        /* Hero Section Styling */
+        .hero {
+            background: linear-gradient(to right, rgba(0, 173, 181, 0.8), rgba(57, 0, 140, 0.7)), url('https://placehold.co/1200x800/0e141b/d4dae0?text=Futuristic+Cityscape') no-repeat center center/cover;
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            padding: 0 30px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #f9f9f9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .cta-button {
+            background: var(--accent-color-2);
+            color: var(--main-bg-color);
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: 2px solid var(--accent-color-2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--link-hover-color);
+            color: #f9f9f9;
+        }
+
+        /* Features Section Styling */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .feature-item {
+            background: var(--main-bg-color);
+            padding: 30px;
+            border-radius: 7px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            text-align: left;
+            cursor: pointer; /* Add pointer to show it's clickable */
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .feature-item p {
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .feature-detail {
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding-top 0.4s ease-in-out;
+        }
+
+        .feature-item.expanded .feature-detail {
+            max-height: 200px; /* A generous value to show the content */
+            opacity: 1;
+            padding-top: 15px;
+        }
+
+        /* Contact Form Styling */
+        #contact-form {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--form-bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .cta-button[type="submit"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #form-message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Footer Styling */
+        footer {
+            background: var(--main-bg-color);
+            color: var(--text-color);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-content p {
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color-2);
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Responsive Design with Media Queries */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                margin-top: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .features h2 {
+                font-size: 2.8rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .features h2 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This is the top section of the page, containing the logo and navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">FutureTech</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <!-- New button for the light/dark mode toggle -->
+            <button id="theme-toggle" aria-label="Toggle light and dark theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2"/>
+                    <path d="M12 20v2"/>
+                    <path d="m4.93 4.93 1.41 1.41"/>
+                    <path d="m17.66 17.66 1.41 1.41"/>
+                    <path d="M2 12h2"/>
+                    <path d="M20 12h2"/>
+                    <path d="m6.34 17.66-1.41 1.41"/>
+                    <path d="m19.07 4.93-1.41 1.41"/>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- The main content of the page goes here -->
+    <main>
+        <!-- The hero section is the first thing users see, with a big headline and a call to action -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 id="hero-heading">Future-Proof Your Business with AI-Powered Solutions</h1>
+                <p>We provide cutting-edge technology to help you navigate the digital age and stay ahead of the curve.</p>
+                <a href="#contact" class="cta-button">Get in Touch</a>
+            </div>
+        </section>
+
+        <!-- The "About" section with some placeholder content -->
+        <section class="page-section" id="about">
+            <h2>About Us</h2>
+            <p>FutureTech Solutions is dedicated to empowering businesses with the tools of tomorrow. We believe that by leveraging the power of AI, data analytics, and robust cybersecurity, we can create a smarter, more efficient, and more secure digital world.</p>
+            <p>Our team of experts is passionate about innovation and committed to helping our clients achieve their goals, no matter how ambitious they may be. We're not just a technology provider; we're a partner in your journey toward a brighter future.</p>
+        </section>
+
+        <!-- The "Services" section highlights the key services or benefits of the product -->
+        <section class="page-section" id="services">
+            <h2>Our Core Offerings</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>AI Automation</h3>
+                    <p>Streamline your workflows and boost efficiency with intelligent automation tailored to your needs.</p>
+                    <div class="feature-detail">
+                        <p>Our AI systems learn your business processes to automate repetitive tasks, reduce human error, and free up your team to focus on strategic initiatives. This leads to increased productivity and a more agile operation.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <h3>Data Analytics</h3>
+                    <p>Turn raw data into actionable insights with our powerful and intuitive data visualization tools.</p>
+                    <div class="feature-detail">
+                        <p>We help you make sense of your data, identifying trends, predicting outcomes, and making smarter business decisions. Our dashboards are designed to be easy to understand, providing you with a clear picture of your company's performance.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <h3>Cybersecurity</h3>
+                    <p>Protect your assets and data from modern threats with our robust and proactive security protocols.</p>
+                    <div class="feature-detail">
+                        <p>From penetration testing to real-time threat monitoring, we provide a complete security solution. We help you stay one step ahead of hackers, protecting your sensitive information and ensuring business continuity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The "Contact" section with a basic form and validation -->
+        <section class="page-section" id="contact">
+            <h2>Get in Touch</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Send Message</button>
+                <p id="form-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- The footer is the bottom section of the page with copyright info and social links -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 FutureTech Solutions. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="https://x.com/chrisnmosi?s=21" target="_blank" aria-label="Twitter">
+                    <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.261 8.502 11.239h-6.688l-5.698-7.533L6.052 21.75H2.744l7.227-8.261L2.049 2.25h6.688l5.056 6.666 3.454-4.417zM14.608 20.182h2.094L6.223 3.654H4.129l10.479 16.528z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/agunnaxx?igsh=N2lubm1peWo1bWt0&utm_source=qr" target="_blank" aria-label="Instagram">
+                    <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2C8.13 2 7.6 2.02 6.09 2.1c-1.47.07-2.43.33-3.3.69-.88.36-1.63.85-2.32 1.54-.7.7-1.19 1.45-1.55 2.33-.37.87-.63 1.83-.69 3.3-.08 1.51-.1 2.05-.1 5.06s.02 3.55.1 5.06c.06 1.47.32 2.43.69 3.3.36.88.85 1.63 1.54 2.32.7.7 1.45 1.19 2.33 1.55.87.37 1.83.63 3.3.69 1.51.08 2.05.1 5.06.1s3.55-.02 5.06-.1c1.47-.06 2.43-.32 3.3-.69.88-.36 1.63-.85 2.32-1.54.7-.7 1.19-1.45 1.55-2.33.37-.87.63-1.83.69-3.3.08-1.51.1-2.05.1-5.06s-.02-3.55-.1-5.06c-.06-1.47-.32-2.43-.69-3.3-.36-.88-.85-1.63-1.54-2.32-.7-.7-1.45-1.19-2.33-1.55-.87-.37-1.83-.63-3.3-.69-1.51-.08-2.05-.1-5.06-.1zm-2.06 1.41c1.45.06 1.89.09 3.42.09s1.97-.03 3.42-.09c1.47-.06 2.21-.31 2.85-.58.64-.27 1.05-.62 1.45-1.03.41-.4.76-.81 1.03-1.45.27-.64.52-1.38.58-2.85.06-1.45.09-1.89.09-3.42s-.03-1.97-.09-3.42c-.06-1.47-.31-2.21-.58-2.85-.27-.64-.62-1.05-1.03-1.45-.4-.41-.81-.76-1.45-1.03-.64-.27-1.38-.52-2.85-.58-1.45-.06-1.89-.09-3.42-.09s-1.97.03-3.42.09c-1.47.06-2.21.31-2.85.58-.64.27-1.05.62-1.45 1.03-.41.4-.76.81-1.03 1.45-.27.64-.52 1.38-.58 2.85-.06 1.45-.09 1.89-.09 3.42s.03 1.97.09 3.42c.06 1.47.31 2.21.58 2.85.27.64.62 1.05 1.03 1.45.41.4.81.76 1.45 1.03.64.27 1.38.52 2.85.58z" />
+                    </svg>
+                </a>
+                <a href="#">Facebook</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- The JavaScript code is placed here, so it can interact with the HTML elements above. -->
+    <script>
+        // This code will run only after the entire HTML document is ready.
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Smooth Scrolling for Navigation Links ---
+            // Select all navigation links that point to a section on the page
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                // Add a click event listener to each link
+                anchor.addEventListener('click', function(event) {
+                    // Prevent the default behavior of the link (which is to jump instantly)
+                    event.preventDefault();
+
+                    // Get the ID of the target section from the link's href attribute
+                    const targetId = this.getAttribute('href');
+
+                    // Find the target section element
+                    const targetElement = document.querySelector(targetId);
+
+                    // If the element exists, scroll to it smoothly
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Light/Dark Mode Theme Toggle ---
+            // Select the theme toggle button and the body element
+            const themeToggleButton = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            // Add a click event listener to the toggle button
+            if (themeToggleButton) {
+                themeToggleButton.addEventListener('click', () => {
+                    // Toggle the 'light-mode' class on the body
+                    // This will change the CSS variables and switch the theme
+                    body.classList.toggle('light-mode');
+                });
+            }
+
+            // --- Interactive Feature Cards ---
+            // Select all elements with the class 'feature-item'
+            const featureItems = document.querySelectorAll('.feature-item');
+
+            // Loop through each feature card
+            featureItems.forEach(item => {
+                // Add a click event listener
+                item.addEventListener('click', () => {
+                    // Toggle the 'expanded' class on the clicked card
+                    // This will trigger the CSS transition to show or hide the extra details
+                    item.classList.toggle('expanded');
+                });
+            });
+
+            // --- Form Validation and Back-End Submission ---
+            // Select the contact form and the message display area
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            // Add a submit event listener to the form
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (event) => { // 'async' keyword is added here
+                    // Prevent the form from submitting in the traditional way
+                    event.preventDefault();
+
+                    // Get the form fields
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+
+                    // Simple validation: check if fields are not empty
+                    if (name === '' || email === '' || message === '') {
+                        formMessage.textContent = 'Please fill in all fields.';
+                        formMessage.style.color = '#ef5350'; // A red color for error
+                        return;
+                    }
+
+                    // Basic email validation using a regular expression
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        formMessage.textContent = 'Please enter a valid email address.';
+                        formMessage.style.color = '#ef5350';
+                        return;
+                    }
+
+                    // --- THIS IS THE NEW PART FOR BACK-END CONNECTION ---
+                    formMessage.textContent = 'Sending your message...';
+                    formMessage.style.color = '#64ffda'; // A success color for loading state
+
+                    // Create a data object to send to the server
+                    const formData = { name, email, message };
+
+                    try {
+                        // Use the fetch API to send a POST request to your back-end endpoint
+                        const response = await fetch('http://localhost:3000/submit-contact-form', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData), // Convert the data object to a JSON string
+                        });
+
+                        // Check if the server's response was successful
+                        if (response.ok) {
+                            formMessage.textContent = 'Thank you! Your message has been sent successfully.';
+                            formMessage.style.color = '#66bb6a'; // Green for success
+                            contactForm.reset();
+                        } else {
+                            // Handle server-side errors
+                            formMessage.textContent = 'Oops! Something went wrong. Please try again later.';
+                            formMessage.style.color = '#ef5350'; // Red for error
+                        }
+
+                    } catch (error) {
+                        // Handle network errors
+                        console.error('Error:', error);
+                        formMessage.textContent = 'A network error occurred. Please check your connection.';
+                        formMessage.style.color = '#ef5350';
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
